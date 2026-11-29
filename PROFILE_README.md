@@ -2,7 +2,7 @@
 
 **QA Engineer | Manual & Automation Testing | Web, Mobile & API**
 
-QA Engineer with 5+ years of commercial experience testing web and mobile products in **FoodTech** and **iGaming**. My core strength is hands-on manual testing: understanding requirements, exploring complex user journeys, identifying product risks, and reporting defects with clear reproduction steps. I also build and maintain UI and API automation using Python-based tools.
+QA Engineer with 5+ years of commercial experience testing web and mobile products in **FoodTech** and **iGaming**. My core strength is hands-on manual testing: understanding requirements, exploring complex user journeys, identifying product risks, and reporting defects with clear reproduction steps. I have tested business logic, payment flows and integrations, and also build UI and API automation using Python-based tools.
 
 - **Location:** Vietnam · Open to remote opportunities
 - **Languages:** Russian (native) · English (B2)
@@ -23,7 +23,8 @@ QA Engineer with 5+ years of commercial experience testing web and mobile produc
 | Additional automation tools | Selenium, Cypress, TypeScript |
 | Data | SQL |
 | CI/CD & reporting | GitLab CI/CD, GitHub Actions, Allure, JUnit |
-| QA workflow | Bug reports, severity / priority analysis, test execution summaries, Git |
+| Test management & collaboration | Jira, Confluence, Qase, TestRail, YouTrack, Git |
+| QA workflow | Bug reports, severity / priority analysis, test execution summaries |
 
 ## Selected portfolio projects
 
