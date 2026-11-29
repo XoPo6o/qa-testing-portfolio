@@ -21,6 +21,7 @@ QA Engineer with 5+ years of experience testing web and mobile applications in i
 | API testing | Postman, Newman, REST API, curl |
 | Data | SQL |
 | CI/CD & reporting | GitLab CI/CD, GitHub Actions, Allure, JUnit |
+| Test management & collaboration | Jira, Confluence, Qase, TestRail, YouTrack |
 | Workflow | Git, bug reports, severity / priority analysis |
 
 ## Featured QA projects
