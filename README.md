@@ -19,7 +19,7 @@ QA Engineer with 5+ years of experience testing web and mobile applications in i
 | API testing | Postman, curl, REST API |
 | Test design | Checklists, test cases, test plans, regression, exploratory testing |
 | Data | SQL |
-| CI/CD & reporting | GitLab CI/CD, GitHub Actions (portfolio pipeline in progress), Allure |
+| CI/CD & reporting | GitLab CI/CD, GitHub Actions, Allure |
 | Workflow | Git, bug reports, severity / priority analysis |
 
 ## Featured QA projects
@@ -34,23 +34,35 @@ Practical QA documentation and test artifacts:
 - Test execution notes and release-oriented summaries
 
 ### 2. UI automation — Python, Pytest & Playwright
+[**XoPo6o/PytestNeemo**](https://github.com/XoPo6o/PytestNeemo)
+
+A browser automation project for the SauceDemo practice application:
+- 8 UI scenarios covering login, cart, checkout, and logout
+- Page Object Model
+- Smoke and regression markers
+- GitHub Actions workflow with Chromium execution and JUnit artifact
+
+[![Python UI Tests](https://github.com/XoPo6o/PytestNeemo/actions/workflows/tests.yml/badge.svg?branch=qa/stabilize-pytest-suite)](https://github.com/XoPo6o/PytestNeemo/actions/workflows/tests.yml)
+
+### 3. UI automation — Yandex Passport
 [**XoPo6o/YandexTest**](https://github.com/XoPo6o/YandexTest)
 
-Python-based browser automation practice:
-- Pytest test structure
-- Playwright browser interactions
-- Page Object Model examples
-- Positive and negative scenarios
+Python / Pytest / Playwright scenarios for authentication and account-recovery UI:
+- Page Object Model
+- Positive, negative, and recovery flows
+- Locale, timezone, and browser-context configuration
 
-### 3. UI automation — Python & Playwright
+Account-dependent test data is being moved to environment variables. Live authentication is intentionally excluded from CI.
+
+### 4. Responsive UI automation — Python & Playwright
 [**XoPo6o/YandexTestPw**](https://github.com/XoPo6o/YandexTestPw)
 
-A separate Python / Playwright project with page-oriented test organization and browser checks.
+Responsive browser checks across mobile, tablet, and desktop viewports, with reusable page objects and test fixtures.
 
-### 4. UI automation — TypeScript & Playwright
+### 5. UI automation — TypeScript & Playwright
 [**XoPo6o/qa-testing-portfolio**](https://github.com/XoPo6o/qa-testing-portfolio)
 
-Playwright UI scenarios for an e-commerce flow, including authorization, product selection, and order-related checks. The suite is being refactored for reliable test isolation and safe execution before CI results are published.
+Playwright UI scenarios for an e-commerce flow, including authorization, product selection, and order-related checks. This legacy suite is being reviewed for test isolation and safe execution. It is not presented as a passing CI suite.
 
 ---
 
@@ -65,14 +77,16 @@ Playwright UI scenarios for an e-commerce flow, including authorization, product
 
 ## Current portfolio improvements
 
-- [ ] Stabilize Playwright test isolation and test data.
-- [ ] Add reproducible setup and run instructions to each automation repository.
-- [ ] Add GitHub Actions workflows for safe, repeatable test execution.
-- [ ] Publish Allure reports and execution artifacts after CI is validated.
+- [x] Add a professional portfolio landing page.
+- [x] Add a reproducible Python UI test setup and GitHub Actions workflow to PytestNeemo.
+- [x] Validate the SauceDemo UI suite in GitHub Actions (8 passed).
+- [ ] Complete security cleanup of YandexTest test data.
+- [ ] Add setup documentation to the remaining automation repositories.
+- [ ] Publish Allure reports and execution artifacts where appropriate.
 - [ ] Expand API testing examples and documentation.
-- [ ] Add verified coverage and execution metrics — no placeholder numbers.
+- [ ] Add further verified coverage and execution metrics.
 
-> **Quality note:** Some existing automation examples are legacy practice code and are being reviewed. They should not be treated as a passing CI suite until the relevant workflow has been executed and its results published. Tests that interact with live ordering or payment flows must use a controlled test environment and must not be run against production.
+> **Quality note:** Test results are reported only after an actual run. Live third-party authentication and production order/payment flows are not run automatically without a dedicated, authorized test environment.
 
 ---
 
