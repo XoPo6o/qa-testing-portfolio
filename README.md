@@ -38,9 +38,9 @@ Practical QA documentation and test artifacts:
 
 A browser automation project for the SauceDemo practice application:
 - 8 UI scenarios covering login, cart, checkout, and logout
-- Page Object Model
+- Page Object Model with readable Allure steps and test labels
 - Smoke and regression markers
-- GitHub Actions workflow with Chromium execution and JUnit artifact
+- GitHub Actions CI with Chromium, JUnit results, and a generated Allure HTML report
 
 [![Python UI Tests](https://github.com/XoPo6o/PytestNeemo/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/XoPo6o/PytestNeemo/actions/workflows/tests.yml)
 
@@ -52,14 +52,20 @@ Python / Pytest / Playwright scenarios for authentication and account-recovery U
 - Positive, negative, and recovery flows
 - Locale, timezone, and browser-context configuration
 - Account-specific test values are read from environment variables
-- CI compiles the project and collects tests without contacting the live service
+- CI compiles the project and collects all 11 scenarios without contacting the live service
 
 [![Python Static Checks](https://github.com/XoPo6o/YandexTest/actions/workflows/static-checks.yml/badge.svg?branch=master)](https://github.com/XoPo6o/YandexTest/actions/workflows/static-checks.yml)
 
 ### 4. Responsive UI automation — Python & Playwright
 [**XoPo6o/YandexTestPw**](https://github.com/XoPo6o/YandexTestPw)
 
-Responsive browser checks across mobile, tablet, and desktop viewports, with reusable page objects and test fixtures.
+Responsive browser checks across mobile, tablet, and desktop viewports:
+- Four viewport sizes from 320 × 568 to 1920 × 1080
+- 15 collected test cases
+- Reusable page objects and test fixtures
+- CI compilation and test collection without live authentication
+
+[![Responsive UI Static Checks](https://github.com/XoPo6o/YandexTestPw/actions/workflows/static-checks.yml/badge.svg?branch=main)](https://github.com/XoPo6o/YandexTestPw/actions/workflows/static-checks.yml)
 
 ### 5. UI automation — TypeScript & Playwright
 [**XoPo6o/qa-testing-portfolio**](https://github.com/XoPo6o/qa-testing-portfolio)
@@ -82,11 +88,12 @@ Playwright UI scenarios for an e-commerce flow, including authorization, product
 - [x] Publish a professional portfolio landing page.
 - [x] Add reproducible Python UI test setup and GitHub Actions CI to PytestNeemo.
 - [x] Validate the SauceDemo UI suite in Chromium (8 passed).
+- [x] Generate Allure HTML and JUnit report artifacts in CI.
 - [x] Move YandexTest account data out of the current source files.
 - [x] Add safe static checks and collect all 11 YandexTest scenarios in CI.
+- [x] Document YandexTestPw and collect all 15 responsive UI scenarios in CI.
 - [ ] Review and, if necessary, purge historical commits containing previous test identifiers.
 - [ ] Add setup documentation to the remaining automation repositories.
-- [ ] Publish Allure reports and execution artifacts where appropriate.
 - [ ] Expand API testing examples and documentation.
 
 > **Quality note:** Test results are reported only after an actual run. Live third-party authentication and production order/payment flows are not run automatically without a dedicated, authorized test environment.
