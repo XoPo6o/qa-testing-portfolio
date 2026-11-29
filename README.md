@@ -2,10 +2,11 @@
 
 **Manual QA · Web & Mobile Testing · API Testing · Test Automation**
 
-QA Engineer with 5+ years of experience testing web and mobile applications in iGaming and FoodTech. I combine hands-on manual testing with test automation and a practical focus on product quality, risk analysis, and clear, reproducible defect reports.
+QA Engineer with 5+ years of experience testing web and mobile applications in iGaming and FoodTech. My core expertise is hands-on manual testing, supported by practical UI and API automation. I focus on product risks, complex user journeys, and clear, reproducible defect reports.
 
 - **Location:** Vietnam · Open to remote opportunities
 - **Languages:** Russian · English (B2)
+- **LinkedIn:** [Rodion Khoshabov](https://www.linkedin.com/in/rodion-khoshabov/)
 - **Focus:** Manual QA, Web, Mobile, API, UI automation
 
 ---
@@ -14,12 +15,13 @@ QA Engineer with 5+ years of experience testing web and mobile applications in i
 
 | Area | Tools and technologies |
 |---|---|
-| Test automation | Python, Pytest, Playwright, TypeScript, Selenium, Cypress |
-| Mobile testing | Appium |
+| Manual QA & test design | Functional, regression, smoke, exploratory, cross-browser, responsive testing; checklists, test cases, test plans |
+| UI automation | Python, Pytest, Playwright, TypeScript, Selenium, Cypress |
+| Mobile testing | Android, iOS, Appium |
 | API testing | Postman, Newman, REST API, curl |
-| Test design | Checklists, test cases, test plans, regression, exploratory testing |
 | Data | SQL |
 | CI/CD & reporting | GitLab CI/CD, GitHub Actions, Allure, JUnit |
+| Test management & collaboration | Jira, Confluence, Qase, TestRail, YouTrack |
 | Workflow | Git, bug reports, severity / priority analysis |
 
 ## Featured QA projects
@@ -126,4 +128,3 @@ The suite still needs stronger cart/payment assertions and a verified run agains
 - [GitHub repositories](https://github.com/XoPo6o?tab=repositories)
 - [QA documentation](https://github.com/XoPo6o/-qa-checklists)
 - [Automation portfolio](https://github.com/XoPo6o/qa-testing-portfolio)
-
