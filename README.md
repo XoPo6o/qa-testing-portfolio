@@ -79,9 +79,17 @@ Responsive browser checks across mobile, tablet, and desktop viewports:
 [![Responsive UI Static Checks](https://github.com/XoPo6o/YandexTestPw/actions/workflows/static-checks.yml/badge.svg?branch=main)](https://github.com/XoPo6o/YandexTestPw/actions/workflows/static-checks.yml)
 
 ### 6. UI automation — TypeScript & Playwright
-[**XoPo6o/qa-testing-portfolio**](https://github.com/XoPo6o/qa-testing-portfolio)
+[**TypeScript Playwright suite**](typescript-playwright/README.md)
 
-Playwright UI scenarios for an e-commerce flow, including authorization, product selection, and order-related checks. This legacy suite is being reviewed for test isolation and safe execution. It is not presented as a passing CI suite.
+Legacy e-commerce UI scenarios, now protected by explicit sandbox configuration:
+- Per-test authentication; no shared global login state
+- No production URL or credentials in the default configuration
+- Browser execution requires a dedicated sandbox and explicit opt-in
+- Static CI discovers 6 browser-project test instances without running the live flow
+
+[![TypeScript Playwright Static Checks](https://github.com/XoPo6o/qa-testing-portfolio/actions/workflows/typescript-static.yml/badge.svg?branch=main)](https://github.com/XoPo6o/qa-testing-portfolio/actions/workflows/typescript-static.yml)
+
+The suite still needs stronger cart/payment assertions and a verified run against an authorized sandbox. It is not presented as a passing browser regression suite.
 
 ---
 
@@ -104,8 +112,9 @@ Playwright UI scenarios for an e-commerce flow, including authorization, product
 - [x] Move YandexTest account data out of the current source files.
 - [x] Add safe static checks and collect all 11 YandexTest scenarios in CI.
 - [x] Document YandexTestPw and collect all 15 responsive UI scenarios in CI.
+- [x] Add a sandbox gate and static test discovery for the TypeScript Playwright suite.
 - [ ] Review and, if necessary, purge historical commits containing previous test identifiers.
-- [ ] Add setup documentation to the remaining automation repositories.
+- [ ] Strengthen TypeScript cart/payment assertions and run against an authorized sandbox.
 - [ ] Expand API testing examples beyond the demo API.
 
 > **Quality note:** Test results are reported only after an actual run. Live third-party authentication and production order/payment flows are not run automatically without a dedicated, authorized test environment.
