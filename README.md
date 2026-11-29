@@ -42,7 +42,7 @@ A browser automation project for the SauceDemo practice application:
 - Smoke and regression markers
 - GitHub Actions workflow with Chromium execution and JUnit artifact
 
-[![Python UI Tests](https://github.com/XoPo6o/PytestNeemo/actions/workflows/tests.yml/badge.svg?branch=qa/stabilize-pytest-suite)](https://github.com/XoPo6o/PytestNeemo/actions/workflows/tests.yml)
+[![Python UI Tests](https://github.com/XoPo6o/PytestNeemo/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/XoPo6o/PytestNeemo/actions/workflows/tests.yml)
 
 ### 3. UI automation — Yandex Passport
 [**XoPo6o/YandexTest**](https://github.com/XoPo6o/YandexTest)
@@ -51,8 +51,10 @@ Python / Pytest / Playwright scenarios for authentication and account-recovery U
 - Page Object Model
 - Positive, negative, and recovery flows
 - Locale, timezone, and browser-context configuration
+- Account-specific test values are read from environment variables
+- CI compiles the project and collects tests without contacting the live service
 
-Account-dependent test data is being moved to environment variables. Live authentication is intentionally excluded from CI.
+[![Python Static Checks](https://github.com/XoPo6o/YandexTest/actions/workflows/static-checks.yml/badge.svg?branch=master)](https://github.com/XoPo6o/YandexTest/actions/workflows/static-checks.yml)
 
 ### 4. Responsive UI automation — Python & Playwright
 [**XoPo6o/YandexTestPw**](https://github.com/XoPo6o/YandexTestPw)
@@ -77,14 +79,15 @@ Playwright UI scenarios for an e-commerce flow, including authorization, product
 
 ## Current portfolio improvements
 
-- [x] Add a professional portfolio landing page.
-- [x] Add a reproducible Python UI test setup and GitHub Actions workflow to PytestNeemo.
-- [x] Validate the SauceDemo UI suite in GitHub Actions (8 passed).
-- [ ] Complete security cleanup of YandexTest test data.
+- [x] Publish a professional portfolio landing page.
+- [x] Add reproducible Python UI test setup and GitHub Actions CI to PytestNeemo.
+- [x] Validate the SauceDemo UI suite in Chromium (8 passed).
+- [x] Move YandexTest account data out of the current source files.
+- [x] Add safe static checks and collect all 11 YandexTest scenarios in CI.
+- [ ] Review and, if necessary, purge historical commits containing previous test identifiers.
 - [ ] Add setup documentation to the remaining automation repositories.
 - [ ] Publish Allure reports and execution artifacts where appropriate.
 - [ ] Expand API testing examples and documentation.
-- [ ] Add further verified coverage and execution metrics.
 
 > **Quality note:** Test results are reported only after an actual run. Live third-party authentication and production order/payment flows are not run automatically without a dedicated, authorized test environment.
 
