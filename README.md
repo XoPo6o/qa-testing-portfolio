@@ -16,10 +16,10 @@ QA Engineer with 5+ years of experience testing web and mobile applications in i
 |---|---|
 | Test automation | Python, Pytest, Playwright, TypeScript, Selenium, Cypress |
 | Mobile testing | Appium |
-| API testing | Postman, curl, REST API |
+| API testing | Postman, Newman, REST API, curl |
 | Test design | Checklists, test cases, test plans, regression, exploratory testing |
 | Data | SQL |
-| CI/CD & reporting | GitLab CI/CD, GitHub Actions, Allure |
+| CI/CD & reporting | GitLab CI/CD, GitHub Actions, Allure, JUnit |
 | Workflow | Git, bug reports, severity / priority analysis |
 
 ## Featured QA projects
@@ -44,7 +44,18 @@ A browser automation project for the SauceDemo practice application:
 
 [![Python UI Tests](https://github.com/XoPo6o/PytestNeemo/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/XoPo6o/PytestNeemo/actions/workflows/tests.yml)
 
-### 3. UI automation — Yandex Passport
+### 3. API testing — Postman & Newman
+[**API Testing Collection**](api-testing/README.md)
+
+A Postman collection against the JSONPlaceholder demo API:
+- 7 requests covering GET, filtering, POST, PUT, PATCH, DELETE, and negative 404 handling
+- 18 automated assertions, including response contract checks
+- Newman execution in GitHub Actions
+- JUnit report artifact
+
+[![Postman API Tests](https://github.com/XoPo6o/qa-testing-portfolio/actions/workflows/api-tests.yml/badge.svg?branch=main)](https://github.com/XoPo6o/qa-testing-portfolio/actions/workflows/api-tests.yml)
+
+### 4. UI automation — Yandex Passport
 [**XoPo6o/YandexTest**](https://github.com/XoPo6o/YandexTest)
 
 Python / Pytest / Playwright scenarios for authentication and account-recovery UI:
@@ -56,7 +67,7 @@ Python / Pytest / Playwright scenarios for authentication and account-recovery U
 
 [![Python Static Checks](https://github.com/XoPo6o/YandexTest/actions/workflows/static-checks.yml/badge.svg?branch=master)](https://github.com/XoPo6o/YandexTest/actions/workflows/static-checks.yml)
 
-### 4. Responsive UI automation — Python & Playwright
+### 5. Responsive UI automation — Python & Playwright
 [**XoPo6o/YandexTestPw**](https://github.com/XoPo6o/YandexTestPw)
 
 Responsive browser checks across mobile, tablet, and desktop viewports:
@@ -67,7 +78,7 @@ Responsive browser checks across mobile, tablet, and desktop viewports:
 
 [![Responsive UI Static Checks](https://github.com/XoPo6o/YandexTestPw/actions/workflows/static-checks.yml/badge.svg?branch=main)](https://github.com/XoPo6o/YandexTestPw/actions/workflows/static-checks.yml)
 
-### 5. UI automation — TypeScript & Playwright
+### 6. UI automation — TypeScript & Playwright
 [**XoPo6o/qa-testing-portfolio**](https://github.com/XoPo6o/qa-testing-portfolio)
 
 Playwright UI scenarios for an e-commerce flow, including authorization, product selection, and order-related checks. This legacy suite is being reviewed for test isolation and safe execution. It is not presented as a passing CI suite.
@@ -89,12 +100,13 @@ Playwright UI scenarios for an e-commerce flow, including authorization, product
 - [x] Add reproducible Python UI test setup and GitHub Actions CI to PytestNeemo.
 - [x] Validate the SauceDemo UI suite in Chromium (8 passed).
 - [x] Generate Allure HTML and JUnit report artifacts in CI.
+- [x] Add a Postman API collection and Newman CI (7 requests, 18 assertions).
 - [x] Move YandexTest account data out of the current source files.
 - [x] Add safe static checks and collect all 11 YandexTest scenarios in CI.
 - [x] Document YandexTestPw and collect all 15 responsive UI scenarios in CI.
 - [ ] Review and, if necessary, purge historical commits containing previous test identifiers.
 - [ ] Add setup documentation to the remaining automation repositories.
-- [ ] Expand API testing examples and documentation.
+- [ ] Expand API testing examples beyond the demo API.
 
 > **Quality note:** Test results are reported only after an actual run. Live third-party authentication and production order/payment flows are not run automatically without a dedicated, authorized test environment.
 
