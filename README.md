@@ -1,0 +1,98 @@
+# Rodion — QA Engineer
+
+**Manual QA · Web & Mobile Testing · API Testing · Test Automation**
+
+QA Engineer with 5+ years of experience testing web and mobile applications in iGaming and FoodTech. I combine hands-on manual testing with test automation and a practical focus on product quality, risk analysis, and clear, reproducible defect reports.
+
+- **Location:** Vietnam · Open to remote opportunities
+- **Languages:** Russian · English (B2)
+- **Focus:** Manual QA, Web, Mobile, API, UI automation
+
+---
+
+## Technical stack
+
+| Area | Tools and technologies |
+|---|---|
+| Test automation | Python, Pytest, Playwright, TypeScript, Selenium, Cypress |
+| Mobile testing | Appium |
+| API testing | Postman, curl, REST API |
+| Test design | Checklists, test cases, test plans, regression, exploratory testing |
+| Data | SQL |
+| CI/CD & reporting | GitLab CI/CD, GitHub Actions, Allure |
+| Workflow | Git, bug reports, severity / priority analysis |
+
+## Featured QA projects
+
+### 1. Manual QA — Checklists & test documentation
+[**XoPo6o/-qa-checklists**](https://github.com/XoPo6o/-qa-checklists)
+
+Practical QA documentation and test artifacts:
+- Checklists and structured test scenarios
+- Bug reports with reproducible steps and expected/actual results
+- Severity and priority assessment
+- Test execution notes and release-oriented summaries
+
+### 2. UI automation — Python, Pytest & Playwright
+[**XoPo6o/PytestNeemo**](https://github.com/XoPo6o/PytestNeemo)
+
+A browser automation project for the SauceDemo practice application:
+- 8 UI scenarios covering login, cart, checkout, and logout
+- Page Object Model
+- Smoke and regression markers
+- GitHub Actions workflow with Chromium execution and JUnit artifact
+
+[![Python UI Tests](https://github.com/XoPo6o/PytestNeemo/actions/workflows/tests.yml/badge.svg?branch=qa/stabilize-pytest-suite)](https://github.com/XoPo6o/PytestNeemo/actions/workflows/tests.yml)
+
+### 3. UI automation — Yandex Passport
+[**XoPo6o/YandexTest**](https://github.com/XoPo6o/YandexTest)
+
+Python / Pytest / Playwright scenarios for authentication and account-recovery UI:
+- Page Object Model
+- Positive, negative, and recovery flows
+- Locale, timezone, and browser-context configuration
+
+Account-dependent test data is being moved to environment variables. Live authentication is intentionally excluded from CI.
+
+### 4. Responsive UI automation — Python & Playwright
+[**XoPo6o/YandexTestPw**](https://github.com/XoPo6o/YandexTestPw)
+
+Responsive browser checks across mobile, tablet, and desktop viewports, with reusable page objects and test fixtures.
+
+### 5. UI automation — TypeScript & Playwright
+[**XoPo6o/qa-testing-portfolio**](https://github.com/XoPo6o/qa-testing-portfolio)
+
+Playwright UI scenarios for an e-commerce flow, including authorization, product selection, and order-related checks. This legacy suite is being reviewed for test isolation and safe execution. It is not presented as a passing CI suite.
+
+---
+
+## How I approach testing
+
+- Clarify requirements, user flows, boundaries, and risks before writing tests.
+- Choose test coverage based on impact and likelihood, not just the number of test cases.
+- Verify positive, negative, boundary, and error-handling scenarios.
+- Keep automated tests independent, readable, and maintainable.
+- Make defects actionable with clear reproduction steps and supporting evidence.
+- Report only test results that were actually executed and verified.
+
+## Current portfolio improvements
+
+- [x] Add a professional portfolio landing page.
+- [x] Add a reproducible Python UI test setup and GitHub Actions workflow to PytestNeemo.
+- [x] Validate the SauceDemo UI suite in GitHub Actions (8 passed).
+- [ ] Complete security cleanup of YandexTest test data.
+- [ ] Add setup documentation to the remaining automation repositories.
+- [ ] Publish Allure reports and execution artifacts where appropriate.
+- [ ] Expand API testing examples and documentation.
+- [ ] Add further verified coverage and execution metrics.
+
+> **Quality note:** Test results are reported only after an actual run. Live third-party authentication and production order/payment flows are not run automatically without a dedicated, authorized test environment.
+
+---
+
+## More
+
+- [GitHub repositories](https://github.com/XoPo6o?tab=repositories)
+- [QA documentation](https://github.com/XoPo6o/-qa-checklists)
+- [Automation portfolio](https://github.com/XoPo6o/qa-testing-portfolio)
+
