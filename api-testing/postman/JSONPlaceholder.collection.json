@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "QA Portfolio — JSONPlaceholder API Tests",
+    "description": "Postman collection demonstrating positive, negative, CRUD, response contract, and status-code checks against the public JSONPlaceholder demo API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET — Retrieve a post",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Returns JSON content\", () => pm.response.to.have.header(\"Content-Type\"));",
+              "pm.test(\"Response matches the post contract\", () => pm.response.to.have.jsonSchema({",
+              "  type: \"object\",",
+              "  required: [\"userId\", \"id\", \"title\", \"body\"],",
+              "  properties: {",
+              "    userId: { type: \"number\" },",
+              "    id: { type: \"number\" },",
+              "    title: { type: \"string\" },",
+              "    body: { type: \"string\" }",
+              "  }",
+              "}));",
+              "pm.test(\"Post ID is 1\", () => pm.expect(pm.response.json().id).to.eql(1));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET — Filter posts by user",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/posts?userId=1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns HTTP 200\", () => pm.response.to.have.status(200));",
+              "const posts = pm.response.json();",
+              "pm.test(\"Returns a non-empty array\", () => pm.expect(posts).to.be.an(\"array\").that.is.not.empty);",
+              "pm.test(\"Every returned post belongs to user 1\", () => posts.forEach(post => pm.expect(post.userId).to.eql(1)));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST — Create a post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"QA API test post\",\n  \"body\": \"Created by the Postman/Newman portfolio collection.\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/posts"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns HTTP 201\", () => pm.response.to.have.status(201));",
+              "const post = pm.response.json();",
+              "pm.test(\"Response contains the submitted data\", () => {",
+              "  pm.expect(post.title).to.eql(\"QA API test post\");",
+              "  pm.expect(post.body).to.include(\"Postman/Newman\");",
+              "  pm.expect(post.userId).to.eql(1);",
+              "});",
+              "pm.test(\"Response contains a generated numeric ID\", () => pm.expect(post.id).to.be.a(\"number\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT — Replace a post",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"title\": \"Updated by PUT\",\n  \"body\": \"Full resource replacement test.\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns HTTP 200\", () => pm.response.to.have.status(200));",
+              "const post = pm.response.json();",
+              "pm.test(\"Returns the replaced resource\", () => {",
+              "  pm.expect(post.id).to.eql(1);",
+              "  pm.expect(post.title).to.eql(\"Updated by PUT\");",
+              "  pm.expect(post.body).to.eql(\"Full resource replacement test.\");",
+              "  pm.expect(post.userId).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PATCH — Update a post field",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated by PATCH\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns HTTP 200\", () => pm.response.to.have.status(200));",
+              "const post = pm.response.json();",
+              "pm.test(\"Updates the requested field\", () => pm.expect(post.title).to.eql(\"Updated by PATCH\"));",
+              "pm.test(\"Keeps the resource identifier\", () => pm.expect(post.id).to.eql(1));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE — Delete a post",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Returns a JSON response\", () => pm.expect(pm.response.json()).to.be.an(\"object\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET — Unknown endpoint returns 404",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/not-a-real-resource"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns HTTP 404 for an unknown endpoint\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
