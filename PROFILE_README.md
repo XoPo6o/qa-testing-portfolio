@@ -11,7 +11,7 @@ QA Engineer with 5+ years of experience in Web and Mobile testing across iGaming
 
 - **Automation:** Python, Pytest, Playwright, TypeScript, Selenium, Cypress
 - **Mobile:** Appium
-- **API:** Postman, REST API, curl
+- **API:** Postman, Newman, REST API, curl
 - **Manual QA:** Test cases, checklists, regression, exploratory testing, bug reports
 - **Data & delivery:** SQL, Git, GitLab CI/CD, GitHub Actions, Allure
 
@@ -20,10 +20,10 @@ QA Engineer with 5+ years of experience in Web and Mobile testing across iGaming
 | Project | What it demonstrates |
 |---|---|
 | [PytestNeemo](https://github.com/XoPo6o/PytestNeemo) | 8 passing Chromium UI tests, POM, smoke/regression markers, GitHub Actions, Allure HTML reports |
+| [API Testing — Postman & Newman](https://github.com/XoPo6o/qa-testing-portfolio/tree/main/api-testing) | 7 requests, 18 assertions, CRUD and negative API checks, Newman CI |
 | [YandexTest](https://github.com/XoPo6o/YandexTest) | 11 collected authentication and recovery scenarios, POM, safe test-data configuration, static CI |
 | [YandexTestPw](https://github.com/XoPo6o/YandexTestPw) | 15 collected responsive UI scenarios across mobile, tablet, and desktop viewports |
 | [QA Checklists](https://github.com/XoPo6o/-qa-checklists) | Manual test documentation, execution tracking, bug reports, severity/priority, release criteria |
-| [TypeScript Playwright Portfolio](https://github.com/XoPo6o/qa-testing-portfolio) | E-commerce UI automation examples and browser configuration |
 
 ## Testing principles
 
@@ -36,4 +36,3 @@ QA Engineer with 5+ years of experience in Web and Mobile testing across iGaming
 ## Main portfolio
 
 **[Open my QA portfolio](https://github.com/XoPo6o/qa-testing-portfolio)**
-
