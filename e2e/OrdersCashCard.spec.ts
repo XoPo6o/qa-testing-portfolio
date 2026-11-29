@@ -1,58 +1,56 @@
-import { test, expect } from '@playwright/test';
-import authorizationPage from "../pages/authorization.test"
-import addProduct from "../pages/addProduct.test"
-import orderPage from "../pages/goToOrder.test"
-import orderCash from "../pages/orders.test"
-import badPromo from "../pages/checkBadPromo.test"
+import { test, expect } from "@playwright/test";
 
-// Переменная для хранения состояния авторизации
-let isAuthenticated = false;
+import AuthorizationPage from "../pages/authorization.test";
+import AddProductPage from "../pages/addProduct.test";
+import GoToOrderPage from "../pages/goToOrder.test";
+import OrderPage from "../pages/orders.test";
+import BadPromoPage from "../pages/checkBadPromo.test";
 
-test.beforeEach("Authorization", async ({ page, }) => {
-    if (!isAuthenticated) {
-        // Если нет, то выполняем процесс авторизации
-        const auth = new authorizationPage(page)
-        await page.goto('/')
-        await auth.enterTel("+7 (000) 00 0000")
-        await auth.enterPin("0000")
+test.beforeEach("Authenticate with a dedicated sandbox account", async ({ page }) => {
+    const baseUrl = process.env.WASABI_BASE_URL;
+    const phone = process.env.WASABI_TEST_PHONE;
+    const pin = process.env.WASABI_TEST_PIN;
+    const orderFlowAllowed = process.env.WASABI_ALLOW_ORDER_FLOW === "true";
 
-        // Проверяем, что авторизация прошла успешнощщщщщ
-        await page.locator('[data-test-id="header-profile-btn"]').click();
-        // Дождаться, пока элемент с классом "cabinet__user-name" будет видимым
-        await page.waitForSelector('.cabinet__user-name');
-
-        // Получить текст элемента
-        const text = await page.textContent('.cabinet__user-name');
-
-        // Проверить, что текст равен ожидаемому
-        await expect(text).toBe(' Привет, ТестАкулятор! ');
-        isAuthenticated = true;
+    if (!baseUrl || !phone || !pin || !orderFlowAllowed) {
+        test.skip(
+            true,
+            "Set WASABI_BASE_URL, WASABI_TEST_PHONE, WASABI_TEST_PIN and WASABI_ALLOW_ORDER_FLOW=true for an authorized sandbox."
+        );
+        return;
     }
-})
 
+    const auth = new AuthorizationPage(page);
+    await page.goto(baseUrl);
+    await auth.enterTel(phone);
+    await auth.enterPin(pin);
 
-test("CashOrder", async ({ page }) => {
-    const addP = new addProduct(page)
-    const goOrder = new orderPage(page)
-    const cash = new orderCash(page)
-    const promoB = new badPromo(page)
-    await page.goto('/')
-    await addP.addProduct()
-    await goOrder.goToOrder()
-    await cash.orderCash()
-    await promoB.checkBadPromo()
-})
+    await page.locator('[data-test-id="header-profile-btn"]').click();
+    await expect(page.locator(".cabinet__user-name")).toBeVisible();
+});
 
-test("CardOrder", async ({ page }) => {
-    const addP = new addProduct(page)
-    const goOrder = new orderPage(page)
-    const cash = new orderCash(page)
-    const promoB = new badPromo(page)
-    await page.goto('/')
-    await addP.addProduct()
-    await goOrder.goToOrder()
-    await cash.orderCard()
-    await promoB.checkBadPromo()
-})
+test("Select cash payment and validate an invalid promo code", async ({ page }) => {
+    const addProduct = new AddProductPage(page);
+    const goToOrder = new GoToOrderPage(page);
+    const order = new OrderPage(page);
+    const badPromo = new BadPromoPage(page);
 
-//test
+    await page.goto("/");
+    await addProduct.addProduct();
+    await goToOrder.goToOrder();
+    await order.orderCash();
+    await badPromo.checkBadPromo();
+});
+
+test("Select card payment and validate an invalid promo code", async ({ page }) => {
+    const addProduct = new AddProductPage(page);
+    const goToOrder = new GoToOrderPage(page);
+    const order = new OrderPage(page);
+    const badPromo = new BadPromoPage(page);
+
+    await page.goto("/");
+    await addProduct.addProduct();
+    await goToOrder.goToOrder();
+    await order.orderCard();
+    await badPromo.checkBadPromo();
+});
