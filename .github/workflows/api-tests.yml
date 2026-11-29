@@ -1,0 +1,44 @@
+name: Postman API Tests
+
+on:
+  push:
+    branches:
+      - main
+      - "api/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  newman:
+    name: JSONPlaceholder API collection
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Install Newman
+        run: npm install --global newman
+
+      - name: Run Postman collection
+        run: |
+          mkdir -p reports
+          newman run api-testing/postman/JSONPlaceholder.collection.json \
+            --environment api-testing/postman/JSONPlaceholder.environment.json \
+            --reporters cli,junit \
+            --reporter-junit-export reports/newman.xml
+
+      - name: Upload JUnit report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: newman-junit-report
+          path: reports/newman.xml
+          if-no-files-found: ignore
+          retention-days: 14
